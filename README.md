@@ -3,6 +3,7 @@
 A full-featured polling app: create a poll, share it with one link, and let anyone vote and see the results as a list, a table or a chart. Built with **React 19**, **TypeScript** and **Vite**, and deployed on **Vercel**.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-online--poll--web.vercel.app-black?style=for-the-badge&logo=vercel)](https://online-poll-web.vercel.app)
+
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
