@@ -13,7 +13,7 @@ A full-featured polling app: create a poll, share it with one link, and let anyo
 
 ![Online Poll screenshot](public/poll-app-screenshot.png)
 
-**[Try the live demo](https://online-poll-web.vercel.app)**. You don't need an account: click **Try Demo** on the sign-in page.
+Or check out the live demo: [Live Demo](https://online-poll-web.vercel.app/)
 
 ## Features
 
