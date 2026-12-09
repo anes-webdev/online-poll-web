@@ -1,7 +1,6 @@
 import { Typography } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router';
-import pollImage from '../../assets/select-poll.webp';
 import { APP_ROUTES } from '../../constants/routes';
 import { useAuth } from '../../hooks/useAuth';
 import './styles.css';
@@ -83,7 +82,12 @@ const Landing = () => {
         </div>
       </div>
       <div className="landing-right-section">
-        <img className="landing-poll-image" alt="pollImage" src={pollImage} />
+        <img
+          className="landing-poll-image"
+          fetchPriority="high"
+          alt="pollImage"
+          src="/select-poll.webp"
+        />
       </div>
     </div>
   );
