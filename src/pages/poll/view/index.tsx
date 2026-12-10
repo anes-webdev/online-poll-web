@@ -111,7 +111,7 @@ const PollView = () => {
         <div className="w-12">
           {isDesktopView && (
             <OutlinedIconButton
-              // title="Show chart"
+              title="Show poll results chart"
               startIcon={<BarChartIcon color="inherit" />}
               className="mb-3!"
               onClick={openChartModal}

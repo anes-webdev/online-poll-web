@@ -18,7 +18,11 @@ const Option = ({ deleteOption, name, disabled }: OptionProps) => {
       <Typography color="textSecondary" className="w-10/12">
         {name}
       </Typography>
-      <IconButton onClick={onDeleteButtonClick} disabled={disabled}>
+      <IconButton
+        onClick={onDeleteButtonClick}
+        disabled={disabled}
+        aria-label={`Delete option: ${name}`}
+      >
         <DeleteIcon color="action" />
       </IconButton>
     </li>

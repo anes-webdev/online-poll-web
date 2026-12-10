@@ -71,7 +71,14 @@ const Navbar = ({ ref }: NavbarProps) => {
           </div>
         )}
         {!isDesktopView && (
-          <IconButton className="p-0!" onClick={toggleMobileNav}>
+          <IconButton
+            className="p-0!"
+            onClick={toggleMobileNav}
+            aria-label={
+              isMobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            aria-expanded={isMobileNavOpen}
+          >
             {isMobileNavOpen ? (
               <CloseIcon color="action" />
             ) : (
