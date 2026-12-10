@@ -64,6 +64,31 @@ The backend is a separate Express API. This repo contains the front end only.
 - **Resilience.** An error boundary wraps the app, and every data screen has loading, empty and error states.
 - **Clean structure.** API calls, types, hooks, schemas, constants and pages are organized by feature.
 
+## Performance and Lighthouse
+
+Mobile results from [Google PageSpeed Insights](https://pagespeed.web.dev/analysis/https-online-poll-web-vercel-app/hywsfj3wk2twcbecb8jsyw?form_factor=mobile):
+
+![Lighthouse mobile scores: 100 for Performance, Accessibility, Best Practices and SEO](docs/performance/lighthouse-mobile-scores.png)
+
+![Lighthouse mobile metrics: FCP 0.9 s, LCP 1.7 s, TBT 0 ms, CLS 0 and Speed Index 1.7 s](docs/performance/lighthouse-mobile-vitals.png)
+
+| Lighthouse category | Score | Metric | Result |
+| ------------------- | ----: | ------ | -----: |
+| Performance         | 100   | First Contentful Paint (FCP) | 0.9 s |
+| Accessibility       | 100   | Largest Contentful Paint (LCP) | 1.7 s |
+| Best Practices      | 100   | Total Blocking Time (TBT) | 0 ms |
+| SEO                 | 100   | Cumulative Layout Shift (CLS) | 0 |
+|                     |       | Speed Index | 1.7 s |
+
+Performance improvements include:
+
+- **Lazy-loaded routes and charts.** Main routes are split and loaded on demand, and the MUI chart code is deferred until needed.
+- **Production chunking.** Vite separates React and related framework dependencies into a vendor chunk, allowing application and framework code to be delivered independently.
+- **Smaller logo asset.** The navbar logo was resized to better match its rendered dimensions, reducing its file size and image download cost.
+- **Prioritized LCP image.** The landing-page image is preloaded from the document and marked with high fetch priority so the browser can request it early.
+- **Preloaded critical font.** The Roboto 500 font used early in the page is preloaded, with `font-display: swap` to keep text visible while it loads.
+- **Reduced layout shifts.** Font loading, image dimensions and element heights were adjusted to keep the layout stable as content appears.
+
 ## Getting Started
 
 ### Prerequisites
