@@ -119,7 +119,13 @@ const SignIn = () => {
             input: {
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={togglePassword}>
+                  <IconButton
+                    onClick={togglePassword}
+                    aria-label={
+                      showPassword ? 'Hide password' : 'Show password'
+                    }
+                    aria-pressed={showPassword}
+                  >
                     {showPassword ? (
                       <VisibilityOff color="action" />
                     ) : (

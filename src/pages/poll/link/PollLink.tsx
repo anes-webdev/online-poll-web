@@ -49,7 +49,12 @@ const PollLink = () => {
   return (
     <div className="poll-link-container">
       <Tooltip placement="top" title="Back">
-        <button onClick={onBackButtonClick} className="absolute">
+        <button
+          type="button"
+          onClick={onBackButtonClick}
+          className="absolute"
+          aria-label="Go back"
+        >
           <ArrowBackIosIcon className="absolute" color="action" />
         </button>
       </Tooltip>
@@ -67,7 +72,11 @@ const PollLink = () => {
           aria-readonly
         />
         <div className="copy-icon">
-          <button onClick={onCopyButtonClick}>
+          <button
+            type="button"
+            onClick={onCopyButtonClick}
+            aria-label="Copy poll link"
+          >
             <Tooltip placement="top" title={copyLinkIconToolTipMsg}>
               <ContentCopyIcon color="action" />
             </Tooltip>
