@@ -64,6 +64,23 @@ The backend is a separate Express API. This repo contains the front end only.
 - **Resilience.** An error boundary wraps the app, and every data screen has loading, empty and error states.
 - **Clean structure.** API calls, types, hooks, schemas, constants and pages are organized by feature.
 
+## Performance and Lighthouse
+
+The app was tested with [Google PageSpeed Insights](https://pagespeed.web.dev/analysis/https-online-poll-web-vercel-app/hywsfj3wk2twcbecb8jsyw?form_factor=mobile) on mobile. In this run, it scored **100** in Performance, Accessibility, Best Practices and SEO. Lighthouse reported a **0.9 s First Contentful Paint**, **1.7 s Largest Contentful Paint**, **0 ms Total Blocking Time**, **0 Cumulative Layout Shift** and a **1.7 s Speed Index**. Scores and timings can vary between runs and devices.
+
+![Lighthouse mobile scores: 100 for Performance, Accessibility, Best Practices and SEO](docs/performance/lighthouse-mobile-scores.png)
+
+![Lighthouse mobile metrics: FCP 0.9 s, LCP 1.7 s, TBT 0 ms, CLS 0 and Speed Index 1.7 s](docs/performance/lighthouse-mobile-vitals.png)
+
+Performance improvements include:
+
+- **Lazy-loaded routes and charts.** Main routes are split and loaded on demand, and the MUI chart code is deferred until needed.
+- **Production chunking.** Vite separates React and related framework dependencies into a vendor chunk, allowing application and framework code to be delivered independently.
+- **Smaller logo asset.** The navbar logo was resized to better match its rendered dimensions, reducing its file size and image download cost.
+- **Prioritized LCP image.** The landing-page image is preloaded from the document and marked with high fetch priority so the browser can request it early.
+- **Preloaded critical font.** The Roboto 500 font used early in the page is preloaded, with `font-display: swap` to keep text visible while it loads.
+- **Reduced layout shifts.** Font loading, image dimensions and element heights were adjusted to keep the layout stable as content appears.
+
 ## Getting Started
 
 ### Prerequisites
