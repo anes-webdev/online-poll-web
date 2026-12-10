@@ -66,11 +66,19 @@ The backend is a separate Express API. This repo contains the front end only.
 
 ## Performance and Lighthouse
 
-The app was tested with [Google PageSpeed Insights](https://pagespeed.web.dev/analysis/https-online-poll-web-vercel-app/hywsfj3wk2twcbecb8jsyw?form_factor=mobile) on mobile. In this run, it scored **100** in Performance, Accessibility, Best Practices and SEO. Lighthouse reported a **0.9 s First Contentful Paint**, **1.7 s Largest Contentful Paint**, **0 ms Total Blocking Time**, **0 Cumulative Layout Shift** and a **1.7 s Speed Index**. Scores and timings can vary between runs and devices.
+Mobile results from [Google PageSpeed Insights](https://pagespeed.web.dev/analysis/https-online-poll-web-vercel-app/hywsfj3wk2twcbecb8jsyw?form_factor=mobile):
 
 ![Lighthouse mobile scores: 100 for Performance, Accessibility, Best Practices and SEO](docs/performance/lighthouse-mobile-scores.png)
 
 ![Lighthouse mobile metrics: FCP 0.9 s, LCP 1.7 s, TBT 0 ms, CLS 0 and Speed Index 1.7 s](docs/performance/lighthouse-mobile-vitals.png)
+
+| Lighthouse category | Score | Metric | Result |
+| ------------------- | ----: | ------ | -----: |
+| Performance         | 100   | First Contentful Paint (FCP) | 0.9 s |
+| Accessibility       | 100   | Largest Contentful Paint (LCP) | 1.7 s |
+| Best Practices      | 100   | Total Blocking Time (TBT) | 0 ms |
+| SEO                 | 100   | Cumulative Layout Shift (CLS) | 0 |
+|                     |       | Speed Index | 1.7 s |
 
 Performance improvements include:
 
