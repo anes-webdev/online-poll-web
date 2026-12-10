@@ -65,17 +65,29 @@ const PollItem = ({ poll, editPoll, deletePoll }: PollItemProps) => {
           {title}
         </Typography>
         <div className="flex gap-4.5 mt-0.5">
-          <button onClick={onShareIconClick}>
+          <button
+            type="button"
+            onClick={onShareIconClick}
+            aria-label={`Copy link for poll: ${title}`}
+          >
             <Tooltip placement="top" title={shareLinkToolTipMsg}>
               <ShareIcon color="action" className="text-xl!" />
             </Tooltip>
           </button>
-          <button onClick={onEditPollClick}>
+          <button
+            type="button"
+            onClick={onEditPollClick}
+            aria-label={`Edit poll: ${title}`}
+          >
             <Tooltip placement="top" title="Edit poll">
               <EditIcon color="action" className="text-xl!" />
             </Tooltip>
           </button>
-          <button onClick={onDeletePollClick}>
+          <button
+            type="button"
+            onClick={onDeletePollClick}
+            aria-label={`Delete poll: ${title}`}
+          >
             <Tooltip placement="top" title="Delete poll">
               <DeleteIcon color="action" className="text-xl!" />
             </Tooltip>

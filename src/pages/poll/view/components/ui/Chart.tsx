@@ -43,7 +43,7 @@ const Chart = ({ onClose, options }: ChartProps) => {
       open={true}
     >
       <div className="flex justify-end">
-        <IconButton onClick={onClose}>
+        <IconButton onClick={onClose} aria-label="Close chart">
           <CloseIcon color="action" />
         </IconButton>
       </div>

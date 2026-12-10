@@ -2,7 +2,7 @@ import { Button, Tooltip } from '@mui/material';
 import type { ReactNode } from 'react';
 
 type IconButtonWithTooltipProps = {
-  title?: string;
+  title: string;
   startIcon: ReactNode;
   onClick?: () => void;
   className?: string;
@@ -19,6 +19,7 @@ export const OutlinedIconButton = ({
   return (
     <Tooltip title={title} placement="right">
       <Button
+        aria-label={title}
         loading={loading}
         onClick={onClick}
         disableRipple
